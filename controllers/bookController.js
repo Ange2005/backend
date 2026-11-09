@@ -1,4 +1,4 @@
-import * as bookService from '../services/bookService.js';
+import * as bookService from '../services/bookServices.js';
 
 export const fetchAllBooks = async(req, res) => {
     const books = await bookService.fetchAllBooks();
@@ -15,11 +15,13 @@ export const createBook = async(req, res) => {
             success: true,
             message: bookId
         });
+
     } catch (e) {
         console.log(e);
         res.status(e.statusCode).json({
             error: e.message
         });
+
     }
 }
 
@@ -34,11 +36,13 @@ export const editBook = async(req, res) => {
             success: true,
             message: updatedBook
         });
+
     } catch (e) {
         console.log(e);
         res.status(e.statusCode).json({
             error: e.message
         });
+
     }
 }
 
@@ -51,10 +55,13 @@ export const deleteBook = async(req, res) => {
             success: true,
             message: deletedBook
         });
+
     } catch (e) {
         console.log(e);
         res.status(e.statusCode).json({
             error: e.message
+
         });
+
     }
 }
